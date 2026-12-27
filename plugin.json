@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sapientaste",
+  "displayName": "Sapientaste",
+  "version": "0.8.4",
+  "description": "Design taste for AI-built mobile apps. Screens, motion and colour built from 231 real iOS apps and checked before you see them.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Design the onboarding for my habit app with Sapientaste.",
+    "Make my home screen look less AI-made with Sapientaste.",
+    "Is my app ready for the App Store? Check it with Sapientaste."
+  ],
+  "author": {
+    "name": "Sapientaste",
+    "url": "https://sapientaste.com"
+  },
+  "homepage": "https://sapientaste.com",
+  "repository": "https://github.com/sapientaste/sapientaste-antigravity",
+  "license": "LicenseRef-Sapientaste",
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "swiftui",
+    "expo",
+    "mobile",
+    "animation",
+    "taste"
+  ]
+}
