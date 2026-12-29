@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "sapientaste",
   "displayName": "Sapientaste",
-  "version": "0.8.5",
-  "description": "Design taste for AI-built mobile apps. Screens, motion and colour built from 231 real iOS apps and checked before you see them.",
+  "version": "0.8.6",
+  "description": "Stops your AI-built app from looking AI-made: it plans each screen, picks the colours, adds native motion and checks everything first.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Design the onboarding for my habit app with Sapientaste.",
