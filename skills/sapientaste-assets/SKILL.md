@@ -82,13 +82,14 @@ screen needs a picture that must be made AND the person picked ChatGPT (or paste
    click copies the prompt and opens ChatGPT, they paste the picture back (or drop it, or save it: a new ChatGPT picture in Downloads is
    found by itself). Say in one line: "A page is open with <n> prompts. Click, let ChatGPT draw, paste the picture back." Go on building the
    screen; the script ends when all are in. A page cannot open (cloud machine) → `page … --static`, or each prompt in its own code block with https://chatgpt.com.
+   With a browser panel beside the chat: add `--beside`, open https://chatgpt.com/ there in the same turn, and do what the script prints.
 4. Every picture that comes in is checked, cut out and named by the script; a bad one (too small, a painted grey-square background, a
    colour behind it) is refused with the sentence that fixes it. A picture with `moves` arrives a second time as separate parts: one file per part.
 5. Then place, trace and animate it yourself (§3 item 4, `sapientaste-animate`): that part needs nothing from the person.
-**Never work inside the person's ChatGPT (T1):** no browser tool on chatgpt.com (no typing, no sending, no downloading), no `codex exec` from another
+**Never work inside the person's ChatGPT (T1):** the one thing a browser tool may do on chatgpt.com is open it (no reading, typing, sending or downloading), no `codex exec` from another
 agent to make pictures, no reading of their login. OpenAI's terms do not allow output to be taken out automatically, and it is their account
 that gets closed. The person clicks, sends and copies; you do all the rest. An official connection they switched on (a connected image MCP, their own API key) is fine.
-CHECK: 0 slots without a prompt in `pictures.json`; 0 AI clicks on chatgpt.com; `picture_page.py status` says all in, or the missing ones are named in the last line.
+CHECK: 0 slots without a prompt in `pictures.json`; 0 AI clicks or reads on chatgpt.com; a browser panel exists → ChatGPT was open in it in the same turn as the first prompt; `picture_page.py status` says all in, or the missing ones are named in the last line.
 
 ## 0b. Detailed code art: the open-source detail kit — offered only when needed
 `full/code-detail.md`, beside this file: WHEN the person picked code and a drawing needs soft shadows or highlights, or a flat mascot gets depth → read it first.
