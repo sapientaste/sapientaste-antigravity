@@ -72,12 +72,11 @@ A picture from a real image tool is the biggest difference between a designed ap
 screen needs a picture that must be made AND the person picked ChatGPT (or pastes into another tool) → DO, in this order:
 1. Write `.sapientaste/pictures.json`: the app, the ONE style (look, line, shading, shapes), the art swatches with their roles, and one entry
    per slot: `subject` (exactly what is drawn, one full phrase), `shows` (the feeling or the state), `where`, `shape`, `background`, and
-   `moves` (the parts that will move) when it is animated. The format is at the top of `picture_page.py`. Hero first, so the rest match it.
-   Never write a loose prompt by hand: the script writes each one complete, in the same words every time.
+   `moves` (the parts that will move) when it is animated. The format is at the top of `picture_page.py`. Hero first, so the rest match it. The script writes the prompts.
 2. `python3 $S/picture_page.py check .sapientaste/pictures.json` → fix what it names.
 3. **They picked your own image tool (`generate_image`):** `python3 $S/picture_page.py prompts .sapientaste/pictures.json`, make the
    first picture, look at it, then the rest with the first one attached as the style to match. Each finished file:
-   `python3 $S/picture_page.py take .sapientaste/pictures.json <slot> <file>` cleans it and puts it in place. Nothing for the person to do.
+   `python3 $S/picture_page.py take .sapientaste/pictures.json <slot> <file>` cleans it and puts it in place.
    **They picked ChatGPT:** `python3 $S/picture_page.py page .sapientaste/pictures.json`, in the BACKGROUND. It opens a page on their computer: one
    click copies the prompt and opens ChatGPT, they paste the picture back (or drop it, or save it: a new ChatGPT picture in Downloads is
    found by itself). Say in one line: "A page is open with <n> prompts. Click, let ChatGPT draw, paste the picture back." Go on building the
@@ -88,8 +87,8 @@ screen needs a picture that must be made AND the person picked ChatGPT (or paste
 5. Then place, trace and animate it yourself (§3 item 4, `sapientaste-animate`): that part needs nothing from the person.
 **Never work inside the person's ChatGPT (T1):** the one thing a browser tool may do on chatgpt.com is open it (no reading, typing, sending or downloading), no `codex exec` from another
 agent to make pictures, no reading of their login. OpenAI's terms do not allow output to be taken out automatically, and it is their account
-that gets closed. The person clicks, sends and copies; you do all the rest. An official connection they switched on (a connected image MCP, their own API key) is fine.
-CHECK: 0 slots without a prompt in `pictures.json`; 0 AI clicks or reads on chatgpt.com; a browser panel exists → ChatGPT was open in it in the same turn as the first prompt; `picture_page.py status` says all in, or the missing ones are named in the last line.
+that gets closed. The person clicks, sends and copies; you do all the rest.
+CHECK: 0 slots without a prompt in `pictures.json`; 0 AI clicks or reads on chatgpt.com; `picture_page.py status` says all in, or the missing ones are named in the last line.
 
 ## 0b. Detailed code art: the open-source detail kit — offered only when needed
 `full/code-detail.md`, beside this file: WHEN the person picked code and a drawing needs soft shadows or highlights, or a flat mascot gets depth → read it first.
