@@ -1,6 +1,6 @@
 ---
 name: sapientaste-assets
-description: Plan and make every visual an app needs — onboarding and welcome heroes, mascots, empty-state and success art, paywall art, product cut-outs, 3D objects, icons — in ONE style that matches the app, so no visual slot is left as an icon or a faded blob. Finds where a picture belongs (find_pictures), asks once who makes the pictures (1 ChatGPT, 2 Higgsfield, 3 code), gets them, cuts them out, matches the palette, traces what moves into SVG, and builds 3D in the app's own stack. Never an icon in a picture slot. Helps when a screen has a visual slot (onboarding, welcome, empty, success, paywall, product list, profile, companion / mascot picker), when someone asks for an illustration, mascot, 3D object, image or icon, and when a visual looks faded, clunky or generic.
+description: Plan and make every visual an app needs — onboarding and welcome heroes, mascots, empty-state and success art, paywall art, product cut-outs, 3D objects, icons — in ONE style that matches the app, so no visual slot is left as an icon or a faded blob. Finds where a picture belongs (find_pictures), asks once who makes the pictures (1 ChatGPT, 2 Higgsfield, 3 code), writes the exact prompt for each, takes the finished picture back on one page, cuts it out, matches the palette, traces what moves into SVG, and builds 3D in the app's own stack. Never an icon in a picture slot. Helps when a screen has a visual slot (onboarding, welcome, empty, success, paywall, product list, profile, companion / mascot picker), when someone asks for an illustration, mascot, 3D object, image or icon, and when a visual looks faded, clunky or generic.
 ---
 
 # Sapientaste · assets (visuals)
@@ -39,16 +39,15 @@ these three choices in this order (the client's question tool if it has one; `sa
 - Why: code draws good 3D, charts and simple shapes; its illustrations look plain beside real apps. Never answer for
   them, never recommend code, never leave out ChatGPT or Higgsfield, never call code the default.
 - Look at what is there first, and say it in the question ("Higgsfield is already connected", "ChatGPT's image tool is
-  built in here"): `visual_routes.py` (§1b) names your route.
+  built in here"): `visual_routes.py` (§1b) names your route. ChatGPT: they click and paste (§0a).
 - Write `Pictures by: ChatGPT | Higgsfield | code | <their tool> (<date>, their words)` in the profile. An old
   `Illustration method: code` line that the person never answered themselves does not count: ask once.
 - No answer, they are away, or they said "you decide" / "take your recommendation" (quick jobs too): make them with Antigravity's own image tool (`generate_image`, Google's; say so,
-  never call it ChatGPT). Else a simple code drawing in each slot as a stand-in, the ready prompt per picture in
-  `.sapientaste/art-prompts.md`, and the last line of your reply: "The pictures are stand-ins. Connect ChatGPT or
-  Higgsfield and I swap them in." Write `Pictures by: stand-ins, not answered`.
+  never call it ChatGPT). Else a simple code drawing in each slot as a stand-in, the list `.sapientaste/pictures.json` with every
+  prompt ready (§0a), and the last line of your reply: "The pictures are stand-ins drawn in code. The prompts are ready: say 'pictures' and I open the page." Write `Pictures by: stand-ins, not answered`.
 - The tool runs out half-way (daily limit, 429, no credits): never draw the rest in code. Make the hero first, then the rows on the first
   screen. Then show only things that already have a picture (sample plants, dishes, trips: pick those), reuse the finished hero for a state that
-  has none, never put one thing's picture under another thing's name (leave that thing out, or show its name alone), save the open prompts in `.sapientaste/art-prompts.md`, and end with: "<n> pictures are still missing, <tool> is out until
+  has none, never put one thing's picture under another thing's name (leave that thing out, or show its name alone), leave the open ones in `.sapientaste/pictures.json`, and end with: "<n> pictures are still missing, <tool> is out until
   <time>. ChatGPT or Higgsfield can make them now."
 - "It must move", "it changes with the state", "dark mode" and "sharper" are no reasons for code: move the finished picture, make one per
   state and cross-fade, keep the background transparent.
@@ -56,40 +55,43 @@ these three choices in this order (the client's question tool if it has one; `sa
   `python3 $S/trim_art.py --cut-white <picture>.png` cuts it out and trims it.
 - No question needed for: their own photos, covers, logos and faces · 3D objects · charts, rings, routes · a sample
   alert, screen or widget · gradients.
-**Connect it for them, after the yes** (you do the steps; signing in is theirs):
+**Get them made, after the yes** (you do every step except the clicks in their own account):
 | They pick | What you do |
 |---|---|
-| Antigravity's own image tool (offer it beside the three; it is Google's, not ChatGPT) | nothing to connect: `generate_image` |
-| ChatGPT, and Codex is on this computer (`codex login status` says logged in) | `codex exec --skip-git-repo-check -s workspace-write "Use your built-in image tool once, not code. Save it as <absolute path>.png. <prompt>" < /dev/null` (about 1 minute a picture, their ChatGPT plan) |
-| ChatGPT, no Codex | give the prompt; they paste it at https://chatgpt.com and save the picture as `.sapientaste/drops/<slot>.png` |
-| Higgsfield | its MCP is connected → use it. Else: they add `https://mcp.higgsfield.ai/mcp` as a remote server (Plugins → Installed → MCP Servers) and sign in there (a paid plan is needed). Not possible → they paste the prompt at https://higgsfield.ai |
+| Antigravity's own image tool (offer it beside the three; it is Google's, not ChatGPT) | nothing to connect: `generate_image`, with the prompts from `picture_page.py prompts` (§0a) |
+| ChatGPT, in their own ChatGPT | open the picture page (§0a): they click, ChatGPT draws, they paste the picture back |
+| Higgsfield | its MCP is connected → use it. Else: they add `https://mcp.higgsfield.ai/mcp` as a remote server (Plugins → Installed → MCP Servers) and sign in there (a paid plan is needed). Not possible → the picture page (§0a); they paste the prompt at https://higgsfield.ai |
 No box around a picture: the tool's white is 253 or 254, not 255, and shows as a faint square → cut the background out (§3b
 item 7); on a white HTML page `filter: brightness(1.04)` on the picture (a multiply blend does not fix it); 0 watermarks, nothing
 cut off; each list item its own picture, never a crop of a group picture; export at 3× the shown size.
-CHECK: the question was asked once, with all three choices in this order; 0 icons or emoji in a picture slot; 0 code
+CHECK: 0 AI steps inside the person's ChatGPT (§0a); the question was asked once, with all three choices in this order; 0 icons or emoji in a picture slot; 0 code
 drawings shown as finished art without their answer.
 
-## 0b. Detailed code art: the open-source detail kit — offered only when needed
-WHEN `Pictures by: code` AND an illustration needs detail beyond flat shapes (cel shadows, highlights, rim
-light, a "ChatGPT feel") AND the first design has been shown AND `setup-visuals.sh --check --detail` lists the
-detail kit as missing → DO offer it ONCE, in plain words, with the one command:
-   "For this level of detail (soft shadows and highlights) I can draw it in code with two free open-source tools. Install
-   them? `sh setup-visuals.sh --commands --detail` prints the commands to run in Terminal."
-- What it gives: `skia-pathops` (Skia boolean path ops) or `shapely` cut each shadow / highlight shape out of its body
-  shape, so the shadow never spills past the edge; `resvg` renders the SVG back to PNG to check it; `svgo` cleans the
-  paths and keeps the animatable ids; `vtracer` still traces ChatGPT art. (resvg, svgo, vtracer come with the base
-  visuals kit.) Inkscape CLI only for heavy stroke-to-path work, and only if the person already has it.
-- On no, or before the first design: flat code art (one shadow tone as a plain offset shape), or ask again for ChatGPT.
-- Write `Detail kit: yes | no (<date>)` in the profile; never offer it again in this project.
-CHECK: 0 offers before the first design was shown; ≤ 1 offer per project; every shadow / highlight sits inside its body.
+## 0a. The picture page: strong prompts out, finished pictures in (T1)
+A picture from a real image tool is the biggest difference between a designed app and one that looks AI-made. So WHEN `find_pictures` says a
+screen needs a picture that must be made AND the person picked ChatGPT (or pastes into another tool) → DO, in this order:
+1. Write `.sapientaste/pictures.json`: the app, the ONE style (look, line, shading, shapes), the art swatches with their roles, and one entry
+   per slot: `subject` (exactly what is drawn, one full phrase), `shows` (the feeling or the state), `where`, `shape`, `background`, and
+   `moves` (the parts that will move) when it is animated. The format is at the top of `picture_page.py`. Hero first, so the rest match it.
+   Never write a loose prompt by hand: the script writes each one complete, in the same words every time.
+2. `python3 $S/picture_page.py check .sapientaste/pictures.json` → fix what it names.
+3. **They picked your own image tool (`generate_image`):** `python3 $S/picture_page.py prompts .sapientaste/pictures.json`, make the
+   first picture, look at it, then the rest with the first one attached as the style to match. Each finished file:
+   `python3 $S/picture_page.py take .sapientaste/pictures.json <slot> <file>` cleans it and puts it in place. Nothing for the person to do.
+   **They picked ChatGPT:** `python3 $S/picture_page.py page .sapientaste/pictures.json`, in the BACKGROUND. It opens a page on their computer: one
+   click copies the prompt and opens ChatGPT, they paste the picture back (or drop it, or save it: a new ChatGPT picture in Downloads is
+   found by itself). Say in one line: "A page is open with <n> prompts. Click, let ChatGPT draw, paste the picture back." Go on building the
+   screen; the script ends when all are in. A page cannot open (cloud machine) → `page … --static`, or each prompt in its own code block with https://chatgpt.com.
+4. Every picture that comes in is checked, cut out and named by the script; a bad one (too small, a painted grey-square background, a
+   colour behind it) is refused with the sentence that fixes it. A picture with `moves` arrives a second time as separate parts: one file per part.
+5. Then place, trace and animate it yourself (§3 item 4, `sapientaste-animate`): that part needs nothing from the person.
+**Never work inside the person's ChatGPT (T1):** no browser tool on chatgpt.com (no typing, no sending, no downloading), no `codex exec` from another
+agent to make pictures, no reading of their login. OpenAI's terms do not allow output to be taken out automatically, and it is their account
+that gets closed. The person clicks, sends and copies; you do all the rest. An official connection they switched on (a connected image MCP, their own API key) is fine.
+CHECK: 0 slots without a prompt in `pictures.json`; 0 AI clicks on chatgpt.com; `picture_page.py status` says all in, or the missing ones are named in the last line.
 
-**Flat-mascot depth.** WHEN a flat mascot or
-character gets depth → DO exactly: 2 cel-shadow tones (mid + deep, each = body − the body shifted toward the light,
-cut with skia-pathops DIFFERENCE, kept inside the body) + 1 soft ground shadow — only when the person asks for depth: the owner's newer
-rule is that mascots are flat, with no shadow. Objects and scenes follow `get_craft drawn-art` "The hero picture". NEVER white gloss, glint, rim light or
-bounce light (they read as AI glow). Sparks / action marks = ONE even radial burst from the hand or the source, at
-equal angles (e.g. 3 dashes at −125°, −85°, −45°, r 15 → 24 pt), growing out of it — never a stray dash at another
-angle. CHECK: 0 white highlight layers; 2 shadow tones; every spark on the same radial pattern.
+## 0b. Detailed code art: the open-source detail kit — offered only when needed
+`full/code-detail.md`, beside this file: WHEN the person picked code and a drawing needs soft shadows or highlights, or a flat mascot gets depth → read it first.
 
 ## 1b. Pick the app's visual style ONCE (before the first visual) — the person chooses from pictures
 1. `python "${CLAUDE_PLUGIN_ROOT:-$PLUGIN_ROOT}/scripts/visual_routes.py" --tools "<your own tool names, comma-separated>"`
@@ -127,12 +129,7 @@ angle. CHECK: 0 white highlight layers; 2 shadow tones; every spark on the same 
 `full/references.md`, beside this file: WHEN a slot has fewer than 3 close references → read it before you search.
 
 ## 1d. Sharp at display size (T1, 2026-11-29)
-WHEN a bitmap (painting, photo, generated art) ships → DO check `source px ≥ shown pt × 3 × 0.95` on both axes; over a
-2,000 px long side, slice it into tiles and draw only the visible tiles. A panorama wider than a model's aspect limit is
-repainted in overlapping 21:9 4K sections (GPT Image 2.6, quality max) from the original as reference, then aligned
-(±40 px search), colour-matched on the overlaps and feather-blended. Never ship a downscaled copy and stretch it.
-CHECK: `sapientaste-check` row 31 PASS. EXAMPLE: fail = 8,487 × 1,020 px painting shown 1,476 px tall; pass = 13,691 ×
-1,648 px in 6 tiles.
+`full/sharp.md`, beside this file: T1 · WHEN a bitmap ships (a painting, a photo, a made picture) → check its size with this.
 
 ## 2. Pick the kind and follow its recipe (`get_craft visuals`, §Kinds)
 mascot / character · flat illustration scene · spot illustration · colour-block hero (curved / straight edge) · product

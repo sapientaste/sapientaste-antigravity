@@ -6,21 +6,13 @@ Order of authority: the person's own art and words > this skill > your own defau
 2. **The person's own material.** Their product photos → cut-out on-device and a 3–4 pt sticker outline; their logo,
    photos, brand art.
 3. **With ChatGPT or Higgsfield** (or the tool they named). One picture first, in the app's style; look at it; then the rest.
-   1. Write one prompt per picture (step 3 below) into `.sapientaste/art-prompts.md`.
-   2. Make it the way the §0 table says. They paste it themselves → send all prompts in one message, each with its file
-      name, and go on building the rest of the screen while you wait.
-   2b. **Getting the picture yourself (T1): a connected tool first, never the clipboard.** WHEN you make the picture yourself
-      (the person picked a tool in §0) → DO use the first route that exists, in this
-      order (`visual_routes.py` lists them): (a) your own image tool, ChatGPT through Codex, or a connected image MCP; (b) only when none exists, the
-      person's browser tab: type the prompt with the browser tool,
-      save the image with the page's own download button, then look for the file ONLY in `~/Downloads` and the
-      browser's set download folder. Never copy, paste, read or write the person's clipboard (no clipboard tool, no
-      `pbcopy` / `pbpaste`, no "copy image"), and never search their home folder or another app's folders (clipboard
-      history, messages, photos, their private archives) for the file. IF the file is not found there → ask the
-      person to save it as `.sapientaste/drops/<slot>.png`.
-      CHECK: 0 clipboard reads or writes; 0 file searches outside the project, `~/Downloads` and the browser's
-      download folder; the browser used only when no API route existed.
-   3. The prompt: ONE per slot, ready to paste, style-locked to the theme already picked for this app. Build it from
+   1. Put every picture in `.sapientaste/pictures.json` (§0a); the script writes the prompts.
+   2. Make it the way the §0 table and §0a say, and go on building the rest of the screen while you wait.
+   2b. **Never the clipboard, never a search (T1).** The routes are: your own image tool, a connected image MCP, or the picture page. Never
+      copy, paste, read or write the person's clipboard (no `pbcopy` / `pbpaste`), never drive ChatGPT in their browser, and never search their
+      home folder or another app's folders for a file. Only the picture page looks in `~/Downloads`, only for a new ChatGPT or Gemini
+      picture, only after their click. CHECK: 0 clipboard reads or writes; 0 file searches outside the project.
+   3. What the prompt holds (`picture_page.py` writes it; write it yourself only for Higgsfield): ONE per slot, style-locked to the theme already picked for this app. Build it from
       the profile's `Visual style` prompt skeleton (change only the subject) and include all of: the subject · the
       kind (from §2) · "use only these colours:" + the art-swatch hex values, each with its role (primary, shade,
       tint, secondary, ink, white, grey) · the light ("soft even light from the top left") · the outline rule and
@@ -48,7 +40,8 @@ Order of authority: the person's own art and words > this skill > your own defau
    script, never pay for the picture again. Place the art whole (`contain`, `scaledToFit`), never cropped. CHECK: the art itself, not its empty frame, has the size find_pictures gives.
    The account runs 8 jobs at a time; jobs 9 and up in the same call are refused (no charge, but no image). 26 images →
    4 calls of 8, 8, 8, 2. Wait for a call's jobs (`jobs_wait`) before sending the next.
-4. **Drops → the slot.** WHEN a file appears in `.sapientaste/drops/` (or the person says "done") → DO, per file:
+4. **Drops → the slot.** WHEN the picture page ends, a file appears in `.sapientaste/drops/`, or the person says "done" → DO, per file
+   (one from the page is already checked, cut out and trimmed: go to item 4; one they saved there by hand: `picture_page.py take` first):
    1. Match it to its slot by file name (`<slot>.png`). IF the name matches no slot → the slot whose prompt you gave
       last.
    2. Size: source px ≥ shown pt × 3 × 0.95 on both axes (§1d). IF smaller → use it, log T2, and ask once for a larger
@@ -72,10 +65,12 @@ Order of authority: the person's own art and words > this skill > your own defau
       ```
       Photos and product packshots keep their own colours (content-true); only check them in step 7.
    5. Trace to SVG ONLY when it animates (moving parts, a draw-on reveal, a mascot rig) or is one-colour line art:
-      `python "${CLAUDE_PLUGIN_ROOT:-$PLUGIN_ROOT}/scripts/trace_art.py" in.png out.svg --cutout --colors 8 --name <slot>`
-      → flat true colours, one `<g id>` per colour region (ready to animate), SVGO-clean, and it prints how closely the
-      SVG matches (good: mean < 6, edge < 14). Split moving parts (eyes, arms, coins) into their own groups. Everything
-      else ships as PNG @2x and @3x.
+      `python "${CLAUDE_PLUGIN_ROOT:-$PLUGIN_ROOT}/scripts/trace_art.py" in.png out.svg --name <slot>`
+      → true colours, thin lines and small eyes kept, SVGO-clean, and a verdict in `use`. `svg` → ship the SVG. `png` → the picture has more
+      detail than flat shapes hold (texture, soft shading, hair-thin strands): ship the PNG, never the worse copy.
+      Moving parts are their own files already (`<slot>-body.png`, `<slot>-<part>.png` from `moves`): trace each one, stack them over the
+      whole picture until they line up, set each part's turning point at its joint, and move them. PNG parts move exactly the same way.
+      Everything that stands still ships as PNG @2x and @3x.
    6. Put it in the slot in place of the code art: SwiftUI → `Assets.xcassets/<slot>.imageset` (PNG @2x/@3x, or the
       SVG with `preserves-vector-representation`) · Expo → `assets/` + `require` · web → `public/`. Keep the slot's
       frame, size and position unchanged.
