@@ -10,7 +10,9 @@ Nothing is "fine" without a number. A check you could not run is reported as "no
 
 ## Words
 - **T1** = must pass before the screen is shown. **T2** = should pass; a miss is reported with its reason.
-- **capture** = a screenshot of the running app. While building you need 3 per screen: light, dark, Bold Text on.
+- **light and dark** (in any row below) = the modes this app HAS, from the profile's `Appearance` line. A light-only app is captured and
+  checked in light only: its dark rows are "n/a". Never build a second mode to fill a row; it needs the person's words (check 14).
+- **capture** = a screenshot of the running app. While building you need, per screen: one for each mode the app has, and one with Bold Text on.
   The largest text size is captured ONCE, at the end of the whole job, in the accessibility pass (step 5).
 
 ## Gate (every model, every screen, T1 — do this even if you skim the rest)
@@ -21,7 +23,7 @@ Nothing is "fine" without a number. A check you could not run is reported as "no
 2. FAIL → fix in the current code (delete words first), call it again. Never show a screen until it says PASS.
 3. iOS app: capture the running screen in the Simulator, then run `python3 $S/capture_check.py <capture.png> --type <screen|success|empty|onboarding>`
    (ghost shapes left at low opacity, dead space over 140 pt / 240 pt on success, clipped edges, a tab bar's line touching or
-   squeezing an icon or the round middle button). Run it on EVERY tab, light and dark. FAIL → fix, capture again.
+   squeezing an icon or the round middle button). Run it on EVERY tab, in each mode the app has. FAIL → fix, capture again.
 4. The method, every time: sketch the direction first (one picture) → build → run in the Simulator with real taps and
    drags (XcodeBuildMCP in Codex, the simulator tool in Claude) → check_screen + capture_check → only then show.
 5. Every drag / swipe / flick: build it from `get_craft gestures` section "Drag to commit" (finger 1:1, release spring
@@ -39,9 +41,9 @@ Nothing is "fine" without a number. A check you could not run is reported as "no
 3. Read `.sapientaste/profile.md`: take the primary and secondary hex values from its `Colour scheme:` line.
 
 ### Step 2 — Capture the screen.
-1. Build and run the app. `sh $S/sim-shot.sh` prints the screenshot path. Take: light and dark. (Largest Dynamic Type
+1. Build and run the app. `sh $S/sim-shot.sh` prints the screenshot path. Take each mode the app has (most apps: one). (Largest Dynamic Type
    size: only in step 5, the accessibility pass at the end.)
-2. Light and dark are captured with Bold Text OFF (`sh $S/sim-bold.sh off`), and size and weight are judged there. Home and key screens:
+2. These are captured with Bold Text OFF (`sh $S/sim-bold.sh off`), and size and weight are judged there. Home and key screens:
    `python3 $S/calm_check.py <capture> --picture <top>,<bottom>` must print PASS. Then `sh $S/sim-bold.sh on`, capture once, then `sh $S/sim-bold.sh off`. (Many people run with it on; text
    renders about 30 % heavier.)
 3. IF an image script says numpy or Pillow is missing → before the first design is shown, do NOT ask: skip that one
@@ -80,20 +82,20 @@ no waiver without the person's words or a row below. CHECK: every waiver has a r
 4. Show the screen only when every T1 row is yes. Report T2 misses you left, each with its reason.
 
 ### Step 5 — Accessibility pass (once, at the END of the whole job — not per screen, not per round).
-WHEN: every screen of this job is built, checked in light and dark, and approved (the last step before the final
+WHEN: every screen of this job is built, checked in the modes it has, and approved (the last step before the final
 reply). Not on the first key screen, not after each change. Exception: the person asks for it earlier.
 DO:
 1. Ask ONE question (the client's question tool if it has one): "Last step: make every screen work at the largest
    text sizes? People with low vision use them, and it's cheapest now." Options: **Yes, now** (recommended, default) ·
    **Later**. IF nobody can be asked → take Yes.
 2. IF Yes → capture EVERY screen at the largest size (`xcrun simctl ui <udid> content_size
-   accessibility-extra-extra-extra-large`, or the app's Dynamic Type preview), light only (dark if a screen has a
+   accessibility-extra-extra-extra-large`, or the app's Dynamic Type preview), in one mode (the second too, IF the app has it, when a screen has a
    coloured surface under text). Run row 8 and first-try F4 on each. Fix in the shared components (stack instead of
    truncate, grow pills, one column grid, scroll), capture again, then reset to `large`.
 3. IF Later → write `Accessibility pass: pending (person chose Later, <date>)` in `.sapientaste/profile.md` and
    name it as the Next step in the final reply.
 CHECK: every screen has a largest-text capture with row 8 = yes, or the profile says pending by the person's choice.
-EXAMPLE: good: 7 screens built in light/dark → one question at the end → Yes → 7 AX5 captures, 3 fixes (truncated
+EXAMPLE: good: 7 screens built → one question at the end → Yes → 7 AX5 captures, 3 fixes (truncated
 nav subtitle, empty state "…", 2-column grid → 1 column). Bad: AX5 captures and fixes after every screen of round 1.
 Note: the CODE habits apply from the first line (text styles or scaled fonts, no fixed heights on text containers,
 pills that hug their text) — they cost nothing while building and are expensive to retrofit. Only the screenshot
@@ -101,7 +103,7 @@ review and the fixes move to the end.
 
 ## Checks on this review itself (all must be yes)
 0. T1 · Was row 0 run on every screen of an existing app, and does it print PASS?
-1. T1 · Were the 3 build captures taken (light, dark, Bold Text)? At the end of the job: was the accessibility pass
+1. T1 · Were the build captures taken (each mode the app has, and Bold Text)? At the end of the job: was the accessibility pass
    (step 5) run, or left pending because the person chose "Later"?
 2. T1 · Does every row of the table have a result: a number, PASS, FAIL, "n/a" or "not run"?
 3. T1 · Are there 0 open T1 misses?
@@ -128,3 +130,5 @@ review and the fixes move to the end.
     (4) what did I look for that was not there? (5) what does the screen assume, hide or push? (6) does the type,
     colour and hierarchy look made or assembled? (7) does it respond at once and move as connected pieces?
     Pass: 7 answers, each a numbered finding (fixed before showing) or "nothing". Never "clean", "nice" or "off".
+14. T1 · One mode unless they asked: is `Appearance:` one mode, or `light + dark` with the person's words in brackets, and was the dark
+    mode question asked once, after the first screen was approved (new app, their words did not say)?

@@ -75,7 +75,7 @@ Order of authority: the person's own art and words > this skill > your own defau
       SVG with `preserves-vector-representation`) · Expo → `assets/` + `require` · web → `public/`. Keep the slot's
       frame, size and position unchanged.
    7. Check: capture the screen, run `visual_check.py` on the slot (§5) and `python3 $S/colour_check.py <capture>` on
-      the screen (`$S` = the plugin's `scripts` folder), light and dark. Fix every FIX / FAIL before showing.
+      the screen (`$S` = the plugin's `scripts` folder), in each mode the app has. Fix every FIX / FAIL before showing.
    CHECK: every dropped file is in its slot or listed as unused with the reason; `visual_check.py` and
    `colour_check.py` PASS; the slot's frame did not move.
    EXAMPLE: good = `drops/welcome.png` (white background) → vision_mask cut-out → traced, 7 colours snapped to the
